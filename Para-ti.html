@@ -1,0 +1,357 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flores para Ti - 1 de Agosto 🌻❤️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+            min-height: 100vh;
+        }
+        .font-serif-romantic {
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        #flowerCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        @keyframes pulse-slow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 3s infinite ease-in-out;
+        }
+
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUp linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Pantalla de Inicio / Regalo */
+        #welcomeOverlay {
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        #welcomeOverlay.hidden-overlay {
+            opacity: 0;
+            visibility: hidden;
+        }
+    </style>
+</head>
+<body class="text-white relative flex flex-col items-center justify-between min-h-screen p-4 overflow-x-hidden">
+
+    <!-- Canvas para animación de Flores -->
+    <canvas id="flowerCanvas"></canvas>
+
+    <!-- Pantalla Inicial de Regalo (Efecto Sorpresa) -->
+    <div id="welcomeOverlay" class="fixed inset-0 bg-slate-950/90 backdrop-blur-lg flex flex-col items-center justify-center z-50 p-6 text-center">
+        <div class="glass-card max-w-sm w-full p-8 rounded-3xl border border-amber-400/30 flex flex-col items-center shadow-2xl animate-pulse-slow">
+            <div class="w-24 h-24 bg-gradient-to-tr from-amber-400 to-pink-500 rounded-full flex items-center justify-center text-4xl shadow-lg mb-6 cursor-pointer transform hover:scale-110 transition" id="openGiftBtn">
+                🎁
+            </div>
+            <h2 class="text-2xl font-bold text-amber-300 font-serif-romantic mb-2">Tengo un regalo para ti</h2>
+            <p class="text-xs text-gray-300 mb-6">Haz clic sobre el regalo para abrirlo</p>
+            <button id="startExperienceBtn" class="bg-gradient-to-r from-amber-400 to-pink-500 text-slate-900 font-bold px-6 py-2.5 rounded-full text-sm hover:opacity-90 transition shadow-lg">
+                Abrir Flores 🌻
+            </button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="w-full max-w-4xl flex justify-between items-center z-10 py-4 px-2">
+        <div class="flex items-center space-x-2">
+            <span class="text-2xl">🌻</span>
+            <span class="font-semibold text-amber-300 tracking-wider text-xs sm:text-base">1 DE AGOSTO</span>
+        </div>
+        <div class="flex items-center space-x-2">
+            <button id="musicBtn" class="glass-card px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm hover:bg-white/20 transition flex items-center gap-2 border border-amber-300/30">
+                <i class="fas fa-music text-amber-400"></i> <span id="musicText">Música ON</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="w-full max-w-2xl z-10 flex flex-col items-center text-center my-auto py-6">
+        <div class="inline-block glass-card border border-amber-400/40 text-amber-300 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium mb-4 animate-pulse-slow">
+            ✨ Flores amarillas que nunca se marchitan ✨
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-300 to-pink-300 mb-4 drop-shadow-sm font-serif-romantic tracking-wide">
+            ¡Feliz 1 de Agosto, mi amor! 🌻
+        </h1>
+
+        <p class="text-gray-200 text-sm sm:text-base mb-8 max-w-lg leading-relaxed px-4">
+            Dicen que el 1 de agosto se entregan flores a la persona más valiosa e importante. Hoy he hecho florecer este jardín eterno solo para ti.
+        </p>
+
+        <div class="flex flex-wrap gap-4 justify-center items-center">
+            <button id="bloomBtn" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-6 py-3 rounded-full text-sm sm:text-base transition transform hover:scale-105 shadow-xl flex items-center gap-2">
+                <i class="fas fa-seedling"></i> Hacer Florecer Más
+            </button>
+            <button id="openLetterBtn" class="glass-card hover:bg-white/20 text-white font-semibold px-6 py-3 rounded-full text-sm sm:text-base transition transform hover:scale-105 border border-pink-400/50 flex items-center gap-2 shadow-xl">
+                <i class="fas fa-envelope-open-text text-pink-400"></i> Leer mi Carta 💌
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-4xl text-center z-10 py-4 text-xs text-gray-400">
+        1 de Agosto | Día de la Novia & Día de las Flores Amarillas ❤️
+    </footer>
+
+    <!-- MODAL CARTA DEDICATORIA -->
+    <div id="letterModal" class="fixed inset-0 bg-black/75 backdrop-blur-md flex items-center justify-center z-50 hidden p-4">
+        <div class="glass-card max-w-lg w-full rounded-2xl p-6 sm:p-8 relative border border-pink-500/30 shadow-2xl text-left">
+            <button id="closeLetterBtn" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="text-center mb-6">
+                <span class="text-4xl">💌</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-amber-300 font-serif-romantic mt-2">Para mi persona favorita</h2>
+            </div>
+
+            <div class="space-y-4 text-gray-200 text-sm sm:text-base leading-relaxed max-h-[55vh] overflow-y-auto pr-2">
+                <p>Mi vida,</p>
+                <p>Hoy 1 de agosto quería darte un detalle especial, así como tú lo eres para mí cada día. Estas flores no necesitan agua y jamás perderán su brillo, justo como todo el cariño que siento por ti.</p>
+                <p>Gracias por estar a mi lado, por alegrar mis días con tu presencia y por ser mi motivo constante de felicidad. Espero que este jardín virtual te haga sonreír tanto como tú me haces sonreír a mí.</p>
+                <p class="text-right font-bold text-amber-300 pt-2 font-serif-romantic text-xl">Con todo mi amor ❤️</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script de Funcionalidad -->
+    <script>
+        const canvas = document.getElementById('flowerCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        let flowers = [];
+        let audioCtx = null;
+        let isPlayingMusic = false;
+        let musicInterval = null;
+
+        // Audio Sintetizado Romántico (Caja de música)
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playRomanticNote() {
+            if (!audioCtx || !isPlayingMusic) return;
+            const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+            const freq = notes[Math.floor(Math.random() * notes.length)];
+            
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.5);
+            
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            osc.start();
+            osc.stop(audioCtx.currentTime + 2.5);
+        }
+
+        function toggleMusic() {
+            initAudio();
+            const musicText = document.getElementById('musicText');
+            if (isPlayingMusic) {
+                isPlayingMusic = false;
+                clearInterval(musicInterval);
+                musicText.innerText = "Música OFF";
+            } else {
+                isPlayingMusic = true;
+                musicText.innerText = "Música ON";
+                audioCtx.resume();
+                musicInterval = setInterval(playRomanticNote, 450);
+            }
+        }
+
+        document.getElementById('musicBtn').addEventListener('click', toggleMusic);
+
+        // Clase Flor
+        class Flower {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.stemHeight = 0;
+                this.maxStemHeight = Math.random() * 140 + 90;
+                this.size = 0;
+                this.maxSize = Math.random() * 24 + 18;
+                this.petalCount = Math.floor(Math.random() * 4) + 8;
+                this.growthSpeed = Math.random() * 2 + 1.5;
+                this.isYellow = Math.random() > 0.2;
+                this.petalColor = this.isYellow ? '#facc15' : '#fb7185';
+                this.centerColor = '#78350f';
+                this.angle = (Math.random() - 0.5) * 0.25;
+            }
+
+            grow() {
+                if (this.stemHeight < this.maxStemHeight) {
+                    this.stemHeight += this.growthSpeed;
+                } else if (this.size < this.maxSize) {
+                    this.size += this.growthSpeed * 0.3;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+
+                // Tallo
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                const endX = Math.sin(this.angle) * this.stemHeight;
+                const endY = -this.stemHeight;
+                ctx.quadraticCurveTo(endX / 2, -this.stemHeight / 2, endX, endY);
+                ctx.strokeStyle = '#15803d';
+                ctx.lineWidth = 4;
+                ctx.stroke();
+
+                // Hojas
+                if (this.stemHeight > 35) {
+                    ctx.fillStyle = '#166534';
+                    ctx.beginPath();
+                    ctx.ellipse(endX / 2 - 8, -this.stemHeight / 2, 10, 4, Math.PI / 4, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.ellipse(endX / 2 + 8, -this.stemHeight / 2 - 8, 10, 4, -Math.PI / 4, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Cabeza de la flor
+                if (this.size > 2) {
+                    ctx.translate(endX, endY);
+                    ctx.fillStyle = this.petalColor;
+                    for (let i = 0; i < this.petalCount; i++) {
+                        const angle = (i * 2 * Math.PI) / this.petalCount;
+                        ctx.save();
+                        ctx.rotate(angle);
+                        ctx.beginPath();
+                        ctx.ellipse(0, this.size, this.size * 0.38, this.size, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size * 0.42, 0, Math.PI * 2);
+                    ctx.fillStyle = this.centerColor;
+                    ctx.fill();
+                }
+
+                ctx.restore();
+            }
+        }
+
+        function generateGarden() {
+            flowers = [];
+            const flowerCount = Math.floor(window.innerWidth / 30);
+            for (let i = 0; i < flowerCount; i++) {
+                const x = (window.innerWidth / flowerCount) * i + Math.random() * 15 - 7;
+                flowers.push(new Flower(x, window.innerHeight));
+            }
+        }
+
+        function addMoreFlowers() {
+            for (let i = 0; i < 5; i++) {
+                flowers.push(new Flower(Math.random() * window.innerWidth, window.innerHeight));
+            }
+            createFloatingParticle();
+        }
+
+        function createFloatingParticle() {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            p.innerHTML = ['🌻', '❤️', '✨', '🌸', '💛'][Math.floor(Math.random() * 5)];
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.fontSize = (Math.random() * 18 + 14) + 'px';
+            p.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.body.appendChild(p);
+
+            setTimeout(() => p.remove(), 7000);
+        }
+
+        setInterval(createFloatingParticle, 900);
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            flowers.forEach(f => {
+                f.grow();
+                f.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        // Iniciar Experiencia al abrir el regalo
+        function startApp() {
+            document.getElementById('welcomeOverlay').classList.add('hidden-overlay');
+            toggleMusic();
+            generateGarden();
+        }
+
+        document.getElementById('startExperienceBtn').addEventListener('click', startApp);
+        document.getElementById('openGiftBtn').addEventListener('click', startApp);
+
+        // Modales
+        const letterModal = document.getElementById('letterModal');
+        document.getElementById('openLetterBtn').addEventListener('click', () => letterModal.classList.remove('hidden'));
+        document.getElementById('closeLetterBtn').addEventListener('click', () => letterModal.classList.add('hidden'));
+        document.getElementById('bloomBtn').addEventListener('click', addMoreFlowers);
+
+        window.onload = () => {
+            animate();
+        };
+    </script>
+</body>
+</html>
+
+```
